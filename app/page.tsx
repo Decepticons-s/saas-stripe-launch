@@ -90,7 +90,7 @@ export default function Home() {
         <div className="rise-in max-w-3xl min-w-0">
           <p className="mb-5 inline-flex items-center gap-2 border border-[var(--line)] bg-[var(--paper-strong)] px-3 py-2 text-sm font-semibold text-[var(--muted)]">
             <BadgeCheck className="size-4 text-[var(--violet)]" aria-hidden="true" />
-            Stripe subscription launch page
+            AI operating layer for SaaS growth
           </p>
           <h1 className="display-type text-[clamp(4rem,9vw,8rem)] font-black uppercase leading-[0.9] tracking-normal text-[var(--ink)]">
             Soran AI
