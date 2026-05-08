@@ -13,3 +13,6 @@ pnpm-debug.log*
 coverage/
 tsconfig.tsbuildinfo
 .vercel
+.playwright-mcp/
+footer-section.png
+footer-section-updated.png

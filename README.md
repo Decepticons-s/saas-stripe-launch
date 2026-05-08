@@ -20,7 +20,6 @@ cp .env.example .env.local
 
 ```bash
 STRIPE_SECRET_KEY=sk_test_...
-STRIPE_PRICE_ID=price_...
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
@@ -34,9 +33,8 @@ Open `http://localhost:3000`.
 
 ## Stripe setup
 
-- Create a Product in Stripe.
-- Create a recurring Price for that Product.
-- Copy the Price ID into `STRIPE_PRICE_ID`.
+- The Checkout route uses Stripe Product `prod_UTmO9KOnHFWe9v`.
+- Checkout creates a `$220/month` recurring line item with adjustable quantity enabled.
 - Use Checkout Sessions for the hosted payment page.
 - Add Stripe Customer Portal later for plan changes, cancellations, and payment method updates.
 
@@ -46,7 +44,6 @@ Open `http://localhost:3000`.
 2. Import the repository in Vercel.
 3. Add these environment variables in Vercel:
    - `STRIPE_SECRET_KEY`
-   - `STRIPE_PRICE_ID`
    - `NEXT_PUBLIC_SITE_URL`, using your production domain
 4. Deploy.
 
