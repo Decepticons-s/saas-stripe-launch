@@ -1,11 +1,11 @@
+import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { getSubscriptionPlan } from "../../plans";
 
 export const runtime = "nodejs";
 
 const stripeApiVersion = "2026-04-22.dahlia";
-const stripeProductId = "prod_UTmO9KOnHFWe9v";
-const subscriptionUnitAmount = 22_000;
 const maxCheckoutQuantity = 100;
 
 const getConfiguredOrigin = () => {
@@ -24,14 +24,18 @@ const getConfiguredOrigin = () => {
   return url.origin.replace(/\/$/, "");
 };
 
-const getStripe = () => {
-  const secretKey = process.env.STRIPE_SECRET_KEY;
+const getRequiredEnv = (key: string): string => {
+  const value = process.env[key];
 
-  if (!secretKey) {
-    throw new Error("Missing STRIPE_SECRET_KEY");
+  if (!value) {
+    throw new Error(`Missing ${key}`);
   }
 
-  return new Stripe(secretKey, {
+  return value;
+};
+
+const getStripe = () => {
+  return new Stripe(getRequiredEnv("STRIPE_SECRET_KEY"), {
     apiVersion: stripeApiVersion,
   });
 };
@@ -44,21 +48,24 @@ const getErrorMessage = (error: unknown) => {
   return "Unknown checkout error";
 };
 
-export async function POST(): Promise<NextResponse> {
+export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
+    const formData = await request.formData();
+    const plan = getSubscriptionPlan(formData.get("plan"));
+
+    if (!plan) {
+      return NextResponse.json(
+        { error: "请选择有效的订阅套餐。" },
+        { status: 400 },
+      );
+    }
+
     const origin = getConfiguredOrigin();
     const session = await getStripe().checkout.sessions.create({
       mode: "subscription",
       line_items: [
         {
-          price_data: {
-            currency: "usd",
-            product: stripeProductId,
-            recurring: {
-              interval: "month",
-            },
-            unit_amount: subscriptionUnitAmount,
-          },
+          price: getRequiredEnv(plan.stripePriceEnvKey),
           quantity: 1,
           adjustable_quantity: {
             enabled: true,
@@ -71,7 +78,8 @@ export async function POST(): Promise<NextResponse> {
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cancel`,
       metadata: {
-        product: "AI-Pro",
+        brand: "soran-ai",
+        plan: plan.id,
       },
     });
 

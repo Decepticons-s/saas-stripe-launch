@@ -10,6 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { subscriptionPlans } from "./plans";
 import { telegramHandle, telegramUrl } from "./site";
 
 const navigationLinks = [
@@ -42,18 +43,9 @@ const features = [
   },
 ] as const;
 
-const planBenefits = [
-  "ChatGPT 订阅协助",
-  "Stripe 托管付款",
-  "按所选数量计算 $220/月",
-  "Checkout 页面可选择数量",
-  "Telegram 售后联系",
-  "含购前须知与退款规则",
-] as const;
-
 const metrics = [
   { label: "服务类型", value: "协助" },
-  { label: "月费", value: "$220" },
+  { label: "套餐", value: "3 个" },
   { label: "联系", value: "Telegram" },
 ] as const;
 
@@ -70,7 +62,7 @@ export default function Home() {
           <a
             className="group flex items-center gap-3"
             href="#top"
-            aria-label="AI-Pro home"
+            aria-label="soran-ai home"
           >
             <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] shadow-[0_0_35px_rgba(139,92,246,0.35)]">
               <span className="absolute inset-0 bg-[linear-gradient(135deg,#8B5CF6,#3B82F6,#F59E0B)] opacity-80" />
@@ -80,7 +72,7 @@ export default function Home() {
               />
             </span>
             <span className="text-base font-semibold tracking-[0.26em] text-white sm:text-lg">
-              AI-PRO
+              soran-ai
             </span>
           </a>
 
@@ -100,6 +92,7 @@ export default function Home() {
           </nav>
 
           <form action="/api/checkout" method="POST">
+            <input type="hidden" name="plan" value="pro20x" />
             <button
               className="button-glow inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-bold text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:ring-offset-2 focus:ring-offset-[var(--background)]"
               type="submit"
@@ -136,11 +129,12 @@ export default function Home() {
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
               <form action="/api/checkout" method="POST">
+                <input type="hidden" name="plan" value="pro20x" />
                 <button
                   className="hero-cta inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-full px-8 text-base font-black text-white transition hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:ring-offset-2 focus:ring-offset-[var(--background)] sm:w-auto"
                   type="submit"
                 >
-                  进入 $220/月 Checkout
+                  进入 Pro 20X Checkout
                   <ArrowRight className="size-5" aria-hidden="true" />
                 </button>
               </form>
@@ -166,7 +160,7 @@ export default function Home() {
 
           <aside
             className="reveal glass-panel relative overflow-hidden rounded-[2rem] p-5 [animation-delay:120ms] sm:p-6"
-            aria-label="AI-Pro capability dashboard"
+            aria-label="soran-ai capability dashboard"
           >
             <div className="absolute -right-16 -top-16 size-44 rounded-full bg-[var(--accent-violet)]/25 blur-3xl" />
             <div className="absolute -bottom-20 left-10 size-52 rounded-full bg-[var(--accent-blue)]/20 blur-3xl" />
@@ -190,10 +184,10 @@ export default function Home() {
                   <div className="flex size-40 items-center justify-center rounded-full border border-white/15 bg-black/40 text-center shadow-[0_0_70px_rgba(59,130,246,0.35)]">
                     <div>
                       <p className="text-5xl font-black tracking-[-0.06em]">
-                        220
+                        3
                       </p>
                       <p className="mt-1 text-xs uppercase tracking-[0.3em] text-white/45">
-                        USD / 月
+                        PLANS
                       </p>
                     </div>
                   </div>
@@ -228,7 +222,7 @@ export default function Home() {
             为需要先确认规则再付款的客户设计。
           </h2>
           <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
-            AI-Pro
+            soran-ai
             聚焦订阅协助、付款处理、数量选择、售后边界和退款规则展示，避免客户在不了解风险的情况下下单。
           </p>
         </div>
@@ -270,70 +264,82 @@ export default function Home() {
 
         <div
           id="checkout"
-          className="reveal pricing-card relative mx-auto mt-14 max-w-xl scroll-mt-28 overflow-hidden rounded-[2.25rem] border border-white/15 bg-[rgba(255,255,255,0.045)] p-1 shadow-[0_0_120px_rgba(139,92,246,0.22)] backdrop-blur-2xl transition duration-300 hover:scale-[1.02] hover:border-[var(--accent-blue)]/60 hover:shadow-[0_0_140px_rgba(59,130,246,0.34)]"
+          className="mx-auto mt-14 grid max-w-5xl scroll-mt-28 gap-6 lg:grid-cols-2"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.18),transparent_34%),radial-gradient(circle_at_20%_20%,rgba(139,92,246,0.2),transparent_35%)]" />
-          <div className="relative rounded-[2rem] border border-white/10 bg-[rgba(5,8,15,0.76)] p-7 sm:p-9">
-            <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.2em] text-[var(--accent-gold)]">
-                <ShieldCheck className="size-4" aria-hidden="true" />
-                协助下单
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/55">
-                数量可选
-              </span>
-            </div>
-
-            <div className="mt-8 flex items-end gap-3">
-              <span className="text-7xl font-black tracking-[-0.08em] text-white sm:text-8xl">
-                $220
-              </span>
-              <span className="pb-4 text-lg font-semibold text-[var(--muted)]">
-                /月
-              </span>
-            </div>
-
-            <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
-              ChatGPT 订阅协助按所选数量以
-              $220/月计算。下单前请阅读购前须知、退款规则和账号风险告知。
-            </p>
-
-            <ul className="mt-8 space-y-4">
-              {planBenefits.map((benefit) => (
-                <li
-                  className="flex items-center gap-3 text-base text-white/86"
-                  key={benefit}
-                >
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
-                    <Check className="size-4" aria-hidden="true" />
+          {subscriptionPlans.map((plan, index) => (
+            <article
+              className="reveal pricing-card relative overflow-hidden rounded-[2.25rem] border border-white/15 bg-[rgba(255,255,255,0.045)] p-1 shadow-[0_0_120px_rgba(139,92,246,0.18)] backdrop-blur-2xl transition duration-300 hover:scale-[1.02] hover:border-[var(--accent-blue)]/60 hover:shadow-[0_0_140px_rgba(59,130,246,0.28)]"
+              key={plan.id}
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.16),transparent_34%),radial-gradient(circle_at_20%_20%,rgba(139,92,246,0.2),transparent_35%)]" />
+              <div className="relative flex h-full flex-col rounded-[2rem] border border-white/10 bg-[rgba(5,8,15,0.76)] p-7 sm:p-9">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+                    <ShieldCheck className="size-4" aria-hidden="true" />
+                    {plan.badge}
                   </span>
-                  {benefit}
-                </li>
-              ))}
-            </ul>
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/55">
+                    数量可选
+                  </span>
+                </div>
 
-            <form action="/api/checkout" method="POST" className="mt-9">
-              <button
-                className="hero-cta inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl px-8 text-base font-black text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:ring-offset-2 focus:ring-offset-[#070b13]"
-                type="submit"
-              >
-                开始协助下单
-                <ArrowRight className="size-5" aria-hidden="true" />
-              </button>
-            </form>
-          </div>
+                <h3 className="mt-8 text-3xl font-black tracking-[-0.04em] text-white">
+                  {plan.name}
+                </h3>
+
+                <div className="mt-5 flex items-end gap-3">
+                  <span className="text-7xl font-black tracking-[-0.08em] text-white sm:text-8xl">
+                    ${plan.monthlyPrice}
+                  </span>
+                  <span className="pb-4 text-lg font-semibold text-[var(--muted)]">
+                    /月
+                  </span>
+                </div>
+
+                <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
+                  {plan.tagline} 下单前请阅读购前须知、退款规则和账号风险告知。
+                </p>
+
+                <ul className="mt-8 flex-1 space-y-4">
+                  {plan.benefits.map((benefit) => (
+                    <li
+                      className="flex items-center gap-3 text-base text-white/86"
+                      key={benefit}
+                    >
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+                        <Check className="size-4" aria-hidden="true" />
+                      </span>
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+
+                <form action="/api/checkout" method="POST" className="mt-9">
+                  <input type="hidden" name="plan" value={plan.id} />
+                  <button
+                    className="hero-cta inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl px-8 text-base font-black text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:ring-offset-2 focus:ring-offset-[#070b13]"
+                    type="submit"
+                  >
+                    选择 {plan.name}
+                    <ArrowRight className="size-5" aria-hidden="true" />
+                  </button>
+                </form>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       <footer className="border-t border-white/10 px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 AI-Pro. 保留所有权利。</p>
+          <p>© 2026 soran-ai. 保留所有权利。</p>
           <p>
             Telegram 联系：{" "}
             <a
               className="inline-flex min-h-11 items-center font-semibold text-white/75 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-blue)]"
               href={telegramUrl}
-              aria-label={`通过 Telegram 联系 AI-Pro：${telegramHandle}`}
+              aria-label={`通过 Telegram 联系 soran-ai：${telegramHandle}`}
             >
               {telegramHandle}
             </a>

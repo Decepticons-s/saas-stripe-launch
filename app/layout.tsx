@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI-Pro - ChatGPT 订阅协助服务",
+  title: "soran-ai - ChatGPT 订阅协助服务",
   description:
     "ChatGPT 订阅协助服务，提供购前须知、Stripe 托管付款、数量选择、售后规则和 Telegram 联系方式。",
 };

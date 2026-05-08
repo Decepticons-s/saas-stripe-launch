@@ -3,7 +3,7 @@ import Link from "next/link";
 import { policyEffectiveDate, telegramHandle, telegramUrl } from "../site";
 
 export const metadata: Metadata = {
-  title: "购前须知与售后规则 | AI-Pro",
+  title: "购前须知与售后规则 | soran-ai",
   description: "ChatGPT 订阅协助服务购前须知、售后规则、退款规则与风险告知。",
 };
 
@@ -167,7 +167,7 @@ export default function TermsPage() {
           className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent-blue)] transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-blue)]"
           href="/"
         >
-          返回 AI-Pro 首页
+          返回 soran-ai 首页
         </Link>
 
         <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.035] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl sm:p-10">
@@ -221,7 +221,7 @@ export default function TermsPage() {
               <a
                 className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-[var(--accent-blue)] underline-offset-4 transition hover:text-[var(--accent-blue)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-blue)]"
                 href={telegramUrl}
-                aria-label={`通过 Telegram 联系 AI-Pro：${telegramHandle}`}
+                aria-label={`通过 Telegram 联系 soran-ai：${telegramHandle}`}
               >
                 {telegramHandle}
               </a>
