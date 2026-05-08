@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI-Pro - GPT-5.5 Ultimate Access",
+  title: "AI-Pro - ChatGPT 订阅协助服务",
   description:
-    "Premium AI subscription landing page for GPT-5.5 access, max-tier usage, and priority inference.",
+    "ChatGPT 订阅协助服务，提供购前须知、Stripe 托管付款、数量选择、售后规则和 Telegram 联系方式。",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body>{children}</body>
     </html>
   );
