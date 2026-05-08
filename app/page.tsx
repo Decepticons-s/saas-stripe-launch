@@ -49,6 +49,72 @@ const tickerItems = [
   "No custom card form",
 ];
 
+type FooterSection = {
+  id: string;
+  title: string;
+  links: ReadonlyArray<{
+    label: string;
+    href: string;
+  }>;
+};
+
+type SocialBadge = {
+  label: string;
+  text: string;
+  tone: string;
+};
+
+const footerSections: ReadonlyArray<FooterSection> = [
+  {
+    id: "about",
+    title: "About Soran AI",
+    links: [
+      { label: "Overview", href: "#top" },
+      { label: "Product", href: "#features" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Checkout", href: "#checkout" },
+    ],
+  },
+  {
+    id: "education",
+    title: "Education",
+    links: [
+      { label: "Growth cockpit", href: "#features" },
+      { label: "Stripe checkout", href: "#checkout" },
+      { label: "Launch checklist", href: "#top" },
+      { label: "Billing basics", href: "#pricing" },
+    ],
+  },
+  {
+    id: "shop",
+    title: "Shop",
+    links: [
+      { label: "Launch plan", href: "#pricing" },
+      { label: "Subscription", href: "#checkout" },
+      { label: "Revenue view", href: "#features" },
+      { label: "Start now", href: "#checkout" },
+    ],
+  },
+  {
+    id: "customer-care",
+    title: "Customer care",
+    links: [
+      { label: "Implementation", href: "#features" },
+      { label: "Plan details", href: "#pricing" },
+      { label: "Secure checkout", href: "#checkout" },
+      { label: "FAQ", href: "#pricing" },
+    ],
+  },
+];
+
+const socialLinks: ReadonlyArray<SocialBadge> = [
+  { label: "Facebook", text: "f", tone: "bg-[#4267b2]" },
+  { label: "X", text: "𝕏", tone: "bg-[#1d9bf0]" },
+  { label: "YouTube", text: "▶", tone: "bg-[#ff2b2b]" },
+  { label: "Telegram", text: "↗", tone: "bg-[#2ca5e0]" },
+  { label: "WhatsApp", text: "☎", tone: "bg-[#25d366]" },
+];
+
 export default function Home() {
   return (
     <main className="launch-shell">
@@ -270,6 +336,51 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <footer className="border-t border-white/10 bg-black px-4 py-20 text-white sm:px-5 md:px-8 lg:py-28">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.34fr)]">
+          <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+            {footerSections.map((section) => (
+              <nav key={section.id} aria-labelledby={`${section.id}-footer`}>
+                <h2 id={`${section.id}-footer`} className="text-base font-black">
+                  {section.title}
+                </h2>
+                <ul className="mt-6 space-y-4 text-base text-white/50">
+                  {section.links.map((link) => (
+                    <li key={link.label}>
+                      <a className="transition hover:text-white" href={link.href}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+
+          <section aria-labelledby="follow-footer">
+            <h2 id="follow-footer" className="text-base font-black">
+              Follow
+            </h2>
+            <p className="mt-3 text-sm text-white/50">Social channels coming soon.</p>
+            <div className="mt-5 flex flex-wrap gap-2" aria-hidden="true">
+              {socialLinks.map((social) => (
+                <span
+                  className={`flex size-11 items-center justify-center rounded-[4px] border border-white/10 text-lg font-black text-white ${social.tone}`}
+                  key={social.label}
+                >
+                  {social.text}
+                </span>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="mx-auto mt-16 flex w-full max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between lg:mt-20">
+          <p>© Soran AI. All rights reserved.</p>
+          <p>Launch pages, billing, and checkout built for focused SaaS teams.</p>
+        </div>
+      </footer>
     </main>
   );
 }
