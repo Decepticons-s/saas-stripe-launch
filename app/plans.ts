@@ -1,4 +1,4 @@
-export type PlanId = "pro5x" | "pro20x" | "cursorultra";
+export type PlanId = "plus" | "pro5x" | "pro20x" | "cursorultra";
 
 export interface SubscriptionPlan {
   id: PlanId;
@@ -12,6 +12,22 @@ export interface SubscriptionPlan {
 }
 
 export const subscriptionPlans: readonly SubscriptionPlan[] = [
+  {
+    id: "plus",
+    name: "Plus",
+    tagline: "适合需要 ChatGPT Plus 订阅协助的客户。",
+    monthlyPrice: 20,
+    stripeProductName: "soran-ai Plus",
+    stripePriceEnvKey: "STRIPE_PLUS_PRICE_ID",
+    badge: "基础协助",
+    benefits: [
+      "ChatGPT Plus 订阅协助",
+      "按所选数量计算 $20/月",
+      "Stripe 托管付款",
+      "Checkout 页面可选择数量",
+      "Telegram 售后联系",
+    ],
+  },
   {
     id: "pro5x",
     name: "Pro 5X",

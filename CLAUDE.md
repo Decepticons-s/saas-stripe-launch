@@ -18,6 +18,7 @@ There is currently no lint or test script in `package.json`; add scripts before 
 Local development and deployment expect these variables:
 
 - `STRIPE_SECRET_KEY` — server-side Stripe secret key.
+- `STRIPE_PLUS_PRICE_ID` — recurring Stripe Price ID for `Plus` at `$20/month`.
 - `STRIPE_PRO5X_PRICE_ID` — recurring Stripe Price ID for `Pro 5X` at `$120/month`.
 - `STRIPE_PRO20X_PRICE_ID` — recurring Stripe Price ID for `Pro 20X` at `$220/month`.
 - `STRIPE_CURSORULTRA_PRICE_ID` — recurring Stripe Price ID for `Cursor Ultra` at `$220/month`.
@@ -28,7 +29,7 @@ Local development and deployment expect these variables:
 This is a small Next.js 16 App Router application for a SaaS landing page with Stripe-hosted subscription checkout.
 
 - `app/page.tsx` is the main marketing/pricing page. It is a server component by default and uses static arrays for feature, metric, ticker, and outcome content. Checkout CTAs are plain POST forms targeting `/api/checkout`, so no client-side state or fetch layer is involved.
-- `app/plans.ts` defines the whitelisted subscription plans shared by the homepage and Checkout route: `Pro 5X` at `$120/month`, `Pro 20X` at `$220/month`, and `Cursor Ultra` at `$220/month`.
+- `app/plans.ts` defines the whitelisted subscription plans shared by the homepage and Checkout route: `Plus` at `$20/month`, `Pro 5X` at `$120/month`, `Pro 20X` at `$220/month`, and `Cursor Ultra` at `$220/month`.
 - `app/api/checkout/route.ts` is the checkout boundary. It runs on the Node.js runtime, validates required Stripe environment variables and the submitted plan, creates a Stripe Checkout Session in `subscription` mode using the matching configured Stripe Price ID with adjustable quantity, and redirects with HTTP 303 to Stripe's hosted Checkout URL.
 - `app/success/page.tsx` and `app/cancel/page.tsx` are post-Checkout landing pages. The success page reads `session_id` from async `searchParams` and displays it when present; neither page verifies Stripe session/payment state.
 - `app/layout.tsx` defines global metadata and imports `app/globals.css`.

@@ -45,7 +45,7 @@ const features = [
 
 const metrics = [
   { label: "服务类型", value: "协助" },
-  { label: "套餐", value: "3 个" },
+  { label: "套餐", value: "4 个" },
   { label: "联系", value: "Telegram" },
 ] as const;
 
@@ -184,7 +184,7 @@ export default function Home() {
                   <div className="flex size-40 items-center justify-center rounded-full border border-white/15 bg-black/40 text-center shadow-[0_0_70px_rgba(59,130,246,0.35)]">
                     <div>
                       <p className="text-5xl font-black tracking-[-0.06em]">
-                        3
+                        4
                       </p>
                       <p className="mt-1 text-xs uppercase tracking-[0.3em] text-white/45">
                         PLANS
