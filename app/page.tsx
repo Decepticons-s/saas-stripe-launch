@@ -290,10 +290,10 @@ export default function Home() {
 
                 <div className="mt-5 flex items-end gap-3">
                   <span className="text-6xl font-black tracking-[-0.08em] text-white xl:text-7xl">
-                    ${plan.monthlyPrice}
+                    ${plan.price}
                   </span>
                   <span className="pb-3 text-base font-semibold text-[var(--muted)]">
-                    /月
+                    一次性
                   </span>
                 </div>
 

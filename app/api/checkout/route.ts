@@ -55,14 +55,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     if (!plan) {
       return NextResponse.json(
-        { error: "请选择有效的订阅套餐。" },
+        { error: "请选择有效的套餐。" },
         { status: 400 },
       );
     }
 
     const origin = getConfiguredOrigin();
     const session = await getStripe().checkout.sessions.create({
-      mode: "subscription",
+      mode: "payment",
       line_items: [
         {
           price: getRequiredEnv(plan.stripePriceEnvKey),

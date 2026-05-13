@@ -30,6 +30,7 @@ const makeRequest = (plan: string): Request => {
 
 const setCheckoutEnv = () => {
   process.env.STRIPE_SECRET_KEY = "sk_test_mock";
+  process.env.STRIPE_PLUS_PRICE_ID = "price_plus";
   process.env.STRIPE_PRO5X_PRICE_ID = "price_pro5x";
   process.env.STRIPE_PRO20X_PRICE_ID = "price_pro20x";
   process.env.STRIPE_CURSORULTRA_PRICE_ID = "price_cursorultra";
@@ -42,7 +43,34 @@ describe("checkout POST", () => {
     process.env = { ...originalEnv };
   });
 
-  test("creates a Checkout session for pro5x", async () => {
+  test("creates a payment Checkout session for plus", async () => {
+    setCheckoutEnv();
+    createMock.mockResolvedValueOnce({
+      url: "https://checkout.stripe.test/plus",
+    });
+    const { POST } = await import("./route");
+
+    const response = await POST(makeRequest("plus") as never);
+
+    expect(response.status).toBe(303);
+    expect(createMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        mode: "payment",
+        line_items: [
+          expect.objectContaining({
+            price: "price_plus",
+            quantity: 1,
+          }),
+        ],
+        metadata: {
+          brand: "soran-ai",
+          plan: "plus",
+        },
+      }),
+    );
+  });
+
+  test("creates a payment Checkout session for pro5x", async () => {
     setCheckoutEnv();
     createMock.mockResolvedValueOnce({
       url: "https://checkout.stripe.test/pro5x",
@@ -54,6 +82,7 @@ describe("checkout POST", () => {
     expect(response.status).toBe(303);
     expect(createMock).toHaveBeenCalledWith(
       expect.objectContaining({
+        mode: "payment",
         line_items: [
           expect.objectContaining({
             price: "price_pro5x",
@@ -68,7 +97,7 @@ describe("checkout POST", () => {
     );
   });
 
-  test("creates a Checkout session for pro20x", async () => {
+  test("creates a payment Checkout session for pro20x", async () => {
     setCheckoutEnv();
     createMock.mockResolvedValueOnce({
       url: "https://checkout.stripe.test/pro20x",
@@ -80,6 +109,7 @@ describe("checkout POST", () => {
     expect(response.status).toBe(303);
     expect(createMock).toHaveBeenCalledWith(
       expect.objectContaining({
+        mode: "payment",
         line_items: [
           expect.objectContaining({
             price: "price_pro20x",
@@ -94,7 +124,7 @@ describe("checkout POST", () => {
     );
   });
 
-  test("creates a Checkout session for cursorultra", async () => {
+  test("creates a payment Checkout session for cursorultra", async () => {
     setCheckoutEnv();
     createMock.mockResolvedValueOnce({
       url: "https://checkout.stripe.test/cursorultra",
@@ -106,6 +136,7 @@ describe("checkout POST", () => {
     expect(response.status).toBe(303);
     expect(createMock).toHaveBeenCalledWith(
       expect.objectContaining({
+        mode: "payment",
         line_items: [
           expect.objectContaining({
             price: "price_cursorultra",
@@ -127,7 +158,7 @@ describe("checkout POST", () => {
     const response = await POST(makeRequest("unknown") as never);
 
     await expect(response.json()).resolves.toEqual({
-      error: "请选择有效的订阅套餐。",
+      error: "请选择有效的套餐。",
     });
     expect(response.status).toBe(400);
     expect(createMock).not.toHaveBeenCalled();

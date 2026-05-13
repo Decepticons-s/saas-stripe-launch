@@ -4,7 +4,7 @@ export interface SubscriptionPlan {
   id: PlanId;
   name: string;
   tagline: string;
-  monthlyPrice: number;
+  price: number;
   stripeProductName: string;
   stripePriceEnvKey: string;
   badge: string;
@@ -16,13 +16,13 @@ export const subscriptionPlans: readonly SubscriptionPlan[] = [
     id: "plus",
     name: "Plus",
     tagline: "适合需要 ChatGPT Plus 订阅协助的客户。",
-    monthlyPrice: 20,
+    price: 22,
     stripeProductName: "soran-ai Plus",
     stripePriceEnvKey: "STRIPE_PLUS_PRICE_ID",
     badge: "基础协助",
     benefits: [
       "ChatGPT Plus 订阅协助",
-      "按所选数量计算 $20/月",
+      "一次性付款 $22",
       "Stripe 托管付款",
       "Checkout 页面可选择数量",
       "Telegram 售后联系",
@@ -32,13 +32,13 @@ export const subscriptionPlans: readonly SubscriptionPlan[] = [
     id: "pro5x",
     name: "Pro 5X",
     tagline: "适合需要稳定订阅协助和基础高频使用的客户。",
-    monthlyPrice: 120,
+    price: 210,
     stripeProductName: "soran-ai Pro 5X",
     stripePriceEnvKey: "STRIPE_PRO5X_PRICE_ID",
     badge: "入门协助",
     benefits: [
       "ChatGPT 订阅协助",
-      "按所选数量计算 $120/月",
+      "一次性付款 $210",
       "Stripe 托管付款",
       "Checkout 页面可选择数量",
       "Telegram 售后联系",
@@ -48,13 +48,13 @@ export const subscriptionPlans: readonly SubscriptionPlan[] = [
     id: "pro20x",
     name: "Pro 20X",
     tagline: "适合需要更高规格 ChatGPT 订阅协助和明确售后边界的客户。",
-    monthlyPrice: 220,
+    price: 210,
     stripeProductName: "soran-ai Pro 20X",
     stripePriceEnvKey: "STRIPE_PRO20X_PRICE_ID",
     badge: "高阶协助",
     benefits: [
       "ChatGPT Pro 20X 订阅协助",
-      "按所选数量计算 $220/月",
+      "一次性付款 $210",
       "Stripe 托管付款",
       "Checkout 页面可选择数量",
       "Telegram 售后联系",
@@ -64,13 +64,13 @@ export const subscriptionPlans: readonly SubscriptionPlan[] = [
     id: "cursorultra",
     name: "Cursor Ultra",
     tagline: "适合需要 Cursor Ultra 订阅协助和清晰售后规则的客户。",
-    monthlyPrice: 220,
+    price: 210,
     stripeProductName: "soran-ai Cursor Ultra",
     stripePriceEnvKey: "STRIPE_CURSORULTRA_PRICE_ID",
     badge: "Cursor 协助",
     benefits: [
       "Cursor Ultra 订阅协助",
-      "按所选数量计算 $220/月",
+      "一次性付款 $210",
       "Stripe 托管付款",
       "Checkout 页面可选择数量",
       "Telegram 售后联系",
